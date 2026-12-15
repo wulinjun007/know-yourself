@@ -59,7 +59,7 @@ for (const file of files) {
     // 句长：中文按字，英文按词
     const zhChars = (s.match(/[\u4e00-\u9fff]/g) || []).length;
     if (zhChars > s.length * 0.3) for (const sent of s.split(/[。！？；]/)) if (/[\u4e00-\u9fff]/.test(sent)) total.zhSent.push((sent.match(/[\u4e00-\u9fff]/g) || []).length);
-    else if (s.split(/\s+/).length >= 40) for (const sent of s.split(/(?<=[.!?])\s+/)) if (sent.trim()) total.enSent.push(sent.trim().split(/\s+/).length);
+    else if (s.split(/\s+/).length >= 12) for (const sent of s.split(/(?<=[.!?])\s+/)) if (sent.trim()) total.enSent.push(sent.trim().split(/\s+/).length);
   }
   if (local.length) total.hits.push({ file: relative(ROOT, file), lines: local });
   total.zhWords += local.filter((l) => l.startsWith('词')).length;

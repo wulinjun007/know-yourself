@@ -330,7 +330,7 @@ h2 { font-size: var(--text-2xl); line-height: 1.25; font-weight: 650; letter-spa
 .feature-card:not(.feature-card--lead) .feature-photo picture { height: 100%; aspect-ratio: auto; border-radius: 0; }
 .feature-card:not(.feature-card--lead) .feature-photo img { height: 100%; }
 .feature-card--lead .feature-photo picture { border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
-.feature-photo .credit { left: 0.75rem; max-width: calc(100% - 1.5rem); overflow: hidden; text-overflow: ellipsis; }
+.feature-photo .credit { max-width: 100%; white-space: normal; overflow: visible; text-overflow: clip; }
 .feature-media { position: relative; display: block; flex: none; width: 40%; min-width: 0; }
 .feature-card--lead .feature-media { width: 100%; }
 .feature-photo picture { border-radius: var(--radius-l) var(--radius-l) 0 0; }
@@ -338,7 +338,8 @@ h2 { font-size: var(--text-2xl); line-height: 1.25; font-weight: 650; letter-spa
 .feature-photo .credit-full { display: none; }
 .feature-photo .credit-short { display: inline; }
 .feature-photo .cap { display: none; }
-.feature-photo figcaption { position: absolute; right: 0.75rem; bottom: 0.6rem; left: auto; margin: 0; }
+/* 署名条：图底整条，允许换行，作者和许可证都要完整可读 */
+.feature-photo figcaption { position: absolute; right: 0; bottom: 0; left: 0; margin: 0; padding: 1.8rem 0.75rem 0.6rem; justify-content: flex-end; color: #f1f3ee; background: linear-gradient(transparent, rgba(13, 29, 25, 0.78)); border-radius: 0 0 var(--radius-l) var(--radius-l); }
 .feature-photo .credit { padding: 0.2em 0.55em; border-radius: var(--pill); background: rgba(13, 29, 25, 0.62); color: #f1f3ee; }
 .feature-body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; min-width: 0; }
 .feature-card--lead .feature-body { padding: var(--s-5) var(--s-6) var(--s-6); }
