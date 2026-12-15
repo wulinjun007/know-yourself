@@ -25,7 +25,7 @@ export function photo(tag, lang, dir, { ratio = 'ar-3x2', eager = false, classNa
     <source type="image/webp" srcset="${base}-800.webp 800w, ${base}-1600.webp 1600w" sizes="${sizes}">
     <img src="${base}-800.jpg" srcset="${base}-1600.jpg 1600w" sizes="${sizes}" width="${c.width}" height="${c.height}" alt="${esc(c.alt[lang])}"${eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"'}>
   </picture>
-  <figcaption><span class="cap">${esc(c.caption[lang])}</span><span class="credit">${esc(lang === 'zh' ? '图：' : 'Photo: ')}${esc(c.author)} · ${esc(c.license)}</span></figcaption>
+  <figcaption><span class="cap">${esc(c.caption[lang])}</span><span class="credit"><span class="credit-full">${esc(lang === 'zh' ? '图：' : 'Photo: ')}${esc(c.author)} · ${esc(c.license)}</span><span class="credit-short">${esc(c.author)} · ${esc(c.license)}</span></span></figcaption>
 </figure>`;
 }
 
@@ -74,7 +74,7 @@ export function rangeBar(lang, id, label) {
     <rect class="band" x="${lo}" y="9" width="${hi - lo}" height="9" rx="1"/>
     <line class="avg" x1="${cycle.average}" y1="3" x2="${cycle.average}" y2="22"/>
   </svg>
-  <span class="rb-labels" aria-hidden="true"><span class="rb-0">0</span><span class="rb-lo">${lo}</span><span class="rb-avg">${lang === 'zh' ? '平均' : 'avg'} ${cycle.average}</span><span class="rb-hi">${hi}</span><span class="rb-60">60 ${esc(lang === 'zh' ? '天' : 'days')}</span></span>
+  <span class="rb-labels" aria-hidden="true"><span class="rb-0">0</span><span class="rb-avg">${lang === 'zh' ? '平均' : 'avg'} ${cycle.average}</span><span class="rb-60">60 ${esc(lang === 'zh' ? '天' : 'days')}</span></span>
 </div>`;
 }
 
