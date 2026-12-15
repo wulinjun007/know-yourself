@@ -327,6 +327,7 @@ h2 { font-size: var(--text-2xl); line-height: 1.25; font-weight: 650; letter-spa
 .feature-card--lead { grid-row: span 2; flex-direction: column; }
 .feature-card:not(.feature-card--lead) { flex-direction: row; align-items: center; gap: var(--s-5); padding-right: var(--s-5); border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--shadow-1); overflow: hidden; }
 .feature-card:not(.feature-card--lead) .feature-media { align-self: stretch; width: 36%; height: auto; }
+.feature-card:not(.feature-card--lead) .feature-photo { height: 100%; }
 .feature-card:not(.feature-card--lead) .feature-photo picture { height: 100%; aspect-ratio: auto; border-radius: 0; }
 .feature-card:not(.feature-card--lead) .feature-photo img { height: 100%; }
 .feature-card--lead .feature-photo picture { border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
