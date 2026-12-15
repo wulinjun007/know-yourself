@@ -48,13 +48,13 @@ const zh = {
   numbers: {
     eyebrow: '几个值得知道的数字',
     title: '都能查到出处。',
-    intro: '数字本身不吓人，不知道它从哪来才吓人。下面三个，点来源就能看到原文。',
+    intro: '下面三个数字，每一个后面都跟着出处，点开就能看原文。',
     read: '读专题：',
     days: '天',
     items: {
       cycle: { label: '正常月经周期的范围', text: '平均 28 天左右。21 到 45 天之间都算正常，尤其是头几年，不准很常见。' },
       hpv: { label: 'HPV 感染在 1–2 年内被身体自己清掉', text: '感染很常见，绝大多数会自己好。疫苗治不了已经有的感染，所以该做的筛查还是要做。' },
-      condom: { label: '第一年里，典型使用安全套仍怀孕的比例', text: '不是安全套不管用，是用得不够一致、不够对。每次都用、全程用，差别很大。' },
+      condom: { label: '第一年里，典型使用安全套仍怀孕的比例', text: '这个数字把“没有每次都用”和“用法不对”都算了进去。每次都用、全程用，效果会好很多。' },
     },
   },
 
@@ -215,13 +215,13 @@ const en = {
   numbers: {
     eyebrow: 'Three numbers worth knowing',
     title: 'All of them traceable.',
-    intro: 'A number is not scary on its own. Not knowing where it came from is. Tap a source to read the original.',
+    intro: 'Each of these three numbers has its source beside it. Tap one to read the original.',
     read: 'Read: ',
     days: 'days',
     items: {
       cycle: { label: 'The normal range for a menstrual cycle', text: 'About 28 days on average. Anything from 21 to 45 days counts as normal, and irregularity is common in the first few years.' },
       hpv: { label: 'of HPV infections are cleared by the body within 1–2 years', text: 'Infection is common and almost always goes away on its own. The vaccine cannot treat an infection you already have, so screening still matters.' },
-      condom: { label: 'of women using condoms still become pregnant in the first year', text: 'Not because condoms fail, but because they are not used every time, or not used correctly. Using one every time makes a large difference.' },
+      condom: { label: 'of women using condoms still become pregnant in the first year', text: 'The figure includes couples who did not use one every time, or who used one incorrectly. Using one every time, and correctly, makes a large difference.' },
     },
   },
 

@@ -19,7 +19,7 @@ const zh = {
   reportTitle: '报错',
   report: '发现写错、过时或者侵权的地方，到仓库提一个 Issue，写清是哪一页、哪一句、依据是什么。核实之后会改掉，并记在下面。',
   correctionsTitle: '更正',
-  corrections: '目前没有记录在案的实质性错误。这不等于没有错，只等于还没被发现。',
+  corrections: '目前没有记录在案的实质性错误。很可能有，只是还没被发现。',
   entries: [
     {
       date: '2026-12-14',
@@ -59,7 +59,7 @@ const en = {
   reportTitle: 'Report an error',
   report: 'If something is wrong, out of date or infringes your rights, open an Issue in the repository and say which page, which sentence, and what the evidence is. Once verified it will be fixed and recorded below.',
   correctionsTitle: 'Corrections',
-  corrections: 'No substantive errors are on record. That does not mean there are none, only that none have been found yet.',
+  corrections: 'No substantive errors are on record so far. There may well be some that nobody has found yet.',
   entries: [
     {
       date: '2026-12-14',

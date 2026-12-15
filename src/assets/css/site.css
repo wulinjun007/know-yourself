@@ -76,12 +76,14 @@
   --gutter: clamp(1rem, 4vw, 2rem);
   --header-h: 60px;
 
-  /* 动效令牌 */
-  --dur-fast: 150ms;
-  --dur-base: 250ms;
-  --dur-reveal: 600ms;
-  --ease-out: cubic-bezier(0.2, 0, 0, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* 动效令牌。数值取自公开的源码，不是估的：
+     时长 = Ant Design 的 motionDurationFast / Mid（seed.ts）和 IBM Carbon 的 slow-01（motion.tokens.json）；
+     曲线 = Ant Design 的 motionEaseOut / motionEaseInOut。 */
+  --dur-fast: 100ms;
+  --dur-base: 200ms;
+  --dur-reveal: 400ms;
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -291,6 +293,7 @@ h2 { font-size: var(--text-2xl); line-height: 1.25; font-weight: 650; letter-spa
 .triage-card { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: var(--s-6); border-radius: var(--radius-l); background: var(--inv-surface); border: 1px solid var(--inv-line); text-decoration: none; color: inherit; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
 .triage-card:hover { background: var(--inv-sunk); border-color: var(--inv-accent); color: inherit; }
 .triage-card .tag-time { background: var(--inv-urgent-soft); color: var(--inv-warm); }
+.triage-list li:first-child .triage-card { border-color: var(--inv-warm); }
 .triage-card h3 { margin-top: var(--s-4); font-size: var(--text-xl); line-height: 1.35; font-weight: 650; }
 .triage-card p { margin-top: var(--s-2); color: var(--inv-ink-2); }
 .triage-card .more { color: var(--inv-accent); margin-top: auto; padding-top: var(--s-4); }
@@ -308,6 +311,14 @@ h2 { font-size: var(--text-2xl); line-height: 1.25; font-weight: 650; letter-spa
 .stat-card h3 { font-size: var(--text-m); line-height: 1.45; font-weight: 650; }
 .stat-card > p:not(.stat-value) { margin-top: var(--s-2); font-size: var(--text-s); color: var(--ink-2); }
 .stat-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin-top: auto; padding-top: var(--s-5); }
+/* 三张一样的卡片排成一行是最容易被一眼认成模板的排法：第一张大一些，占两行 */
+@media (min-width: 901px) {
+  .stat-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto auto; }
+  .stat-card:first-child { grid-row: span 2; }
+  .stat-card:first-child .stat-value { font-size: clamp(3rem, 2rem + 2.6vw, 4.5rem); }
+  .stat-card:first-child .rangebar { max-width: none; }
+  .stat-card:first-child > h3 { font-size: var(--text-l); }
+}
 
 /* ---------- 专题 ---------- */
 .feature-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-auto-rows: 1fr; gap: var(--s-4); margin-bottom: var(--s-8); }

@@ -56,10 +56,10 @@ export default {
   ],
 
   design: [
-    { name: 'Apple · Human Interface Guidelines', url: 'https://developer.apple.com/design/human-interface-guidelines/', desc: { zh: '版式层级、可点按区域的大小、动效要服务于什么。', en: 'Type hierarchy, hit targets, and what motion is for.' } },
-    { name: 'GitHub · Primer', url: 'https://primer.style/', desc: { zh: '功能色阶和深色模式的处理方式。', en: 'Functional colour scales and how dark mode is handled.' } },
-    { name: 'IBM · Carbon', url: 'https://carbondesignsystem.com/', desc: { zh: '2 倍数栅格、间距刻度，以及“动效用多久”的分档。', en: 'The 2x grid, spacing scale, and duration tiers for motion.' } },
-    { name: 'Ant Design · 动效', url: 'https://ant.design/docs/spec/motion', desc: { zh: '中文界面里动效的时长和曲线，是我们最直接照用的一组数。', en: 'Motion durations and curves for Chinese interfaces, the numbers we used most directly.' } },
+    { name: 'Apple · Human Interface Guidelines · Motion', url: 'https://developer.apple.com/design/human-interface-guidelines/motion', desc: { zh: '只讲原则、不给毫秒数：动效要有目的、要简短准确、必须是可选的。', en: 'Principles only, no millisecond values: motion must be purposeful, brief and optional.' } },
+    { name: 'Ant Design · motion.ts 与主题令牌', url: 'https://github.com/ant-design/ant-design/blob/master/components/theme/themes/seed.ts', desc: { zh: '快 0.1 秒、中 0.2 秒、慢 0.3 秒，以及两条默认曲线。本站的时长和曲线取自这里。', en: 'Fast 0.1s, mid 0.2s, slow 0.3s, plus two default curves. This site’s timings and curves come from here.' } },
+    { name: 'IBM · Carbon · motion.tokens.json', url: 'https://github.com/carbon-design-system/carbon/blob/main/packages/motion/tokens/motion.tokens.json', desc: { zh: '70 到 700 毫秒的六档时长，进场和出场各一套曲线。', en: 'Six durations from 70 to 700ms, with separate entrance and exit curves.' } },
+    { name: 'GitHub · Primer', url: 'https://primer.style/primitives/', desc: { zh: '间距和组件状态的做法。它没有公开动效时长令牌，所以时长没有照它。', en: 'Spacing and component states. It publishes no motion duration tokens, so timings were not taken from it.' } },
     { name: 'Radix · Colors', url: 'https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale', desc: { zh: '一条色阶分 12 步、每一步管什么用处。', en: 'What each of the 12 steps in a colour scale is for.' } },
     { name: 'sindresorhus/awesome · awesome.md', url: 'https://github.com/sindresorhus/awesome/blob/main/awesome.md', desc: { zh: 'GitHub 上“精选清单”的写法规范，这一页的清单照它来。', en: 'How curated lists on GitHub are meant to be written. This page follows it.' } },
     { name: 'blader/humanizer', url: 'https://github.com/blader/humanizer', desc: { zh: '一份开源的“去掉 AI 写作腔”规则，文案自查时用来对照。', en: 'An open-source set of rules for removing AI writing patterns, used to check the copy here.' } },

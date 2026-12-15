@@ -76,16 +76,19 @@ know-yourself/
 
 只有四种：页头分隔线、菜单展开、图文显现、阅读进度。没有滚动视差，没有逐字出现，没有装饰性循环。
 
-时长与曲线写在 `site.css` 的 `:root` 里：
+时长与曲线写在 `site.css` 的 `:root` 里，每一个都对应公开源码里的一个值：
 
-| 令牌 | 值 | 用在哪 |
-| --- | --- | --- |
-| `--dur-fast` | 150ms | 悬停、按钮、链接的颜色与底色 |
-| `--dur-base` | 250ms | 页头分隔线、菜单图标的旋转 |
-| `--dur-reveal` | 600ms | 动画和图片进入视口时的一次性显现 |
-| `--ease-out` | `cubic-bezier(0.2, 0, 0, 1)` | 默认曲线 |
+| 令牌 | 值 | 用在哪 | 出处 |
+| --- | --- | --- | --- |
+| `--dur-fast` | 100ms | 悬停、按钮、链接的颜色与底色 | Ant Design `motionDurationFast`（`components/theme/themes/seed.ts`：`motionUnit: 0.1, motionBase: 0`） |
+| `--dur-base` | 200ms | 页头分隔线、菜单图标的旋转 | Ant Design `motionDurationMid`（同上） |
+| `--dur-reveal` | 400ms | 动画和图片进入视口时的一次性显现 | IBM Carbon `duration.slow-01`（`packages/motion/tokens/motion.tokens.json`） |
+| `--ease-out` | `cubic-bezier(0.215, 0.61, 0.355, 1)` | 默认曲线 | Ant Design `motionEaseOut` |
+| `--ease-in-out` | `cubic-bezier(0.645, 0.045, 0.355, 1)` | 进出都有的过渡 | Ant Design `motionEaseInOut` |
 
-这几组数参照了公开的设计规范，见站内「资源」页最后一节。
+原则层面的三条来自 Apple HIG 的 Motion 页（那一页只讲原则，不给毫秒数）：动效要有目的、不能盖过内容；力求简短准确；动效必须是可选的。所以自动播放的动画可以暂停，系统要求减少动态时不自动播放，而且没有任何信息只靠动效传达。
+
+GitHub 的 Primer 在 `primer/primitives` 仓库里没有公开的动效时长令牌，时长没有照它。
 
 ## 部署
 
