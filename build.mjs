@@ -14,7 +14,9 @@ import { topicPage } from './src/ui/topic.mjs';
 import { staticPage, notFoundPage, scenariosPage, resourcesPage, changelogPage } from './src/ui/static.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const DIST = join(ROOT, 'dist');
+// 输出目录：默认 dist/（本地预览）；传 docs 则输出到 docs/，GitHub Pages 直接读取这个目录
+const OUT = process.argv[2] || 'dist';
+const DIST = join(ROOT, OUT);
 const TOPIC_ORDER = ['puberty', 'periods', 'consent', 'contraception', 'sti', 'hpv', 'doctor', 'myths', 'parents'];
 
 const extra = (await import('./src/content/home.mjs')).default;
@@ -72,6 +74,7 @@ const write = (dir, html) => {
 
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
+writeFileSync(join(DIST, '.nojekyll'), '');
 
 const urls = [];
 for (const lang of ['zh', 'en']) {
@@ -117,6 +120,6 @@ if (origin) {
   );
 }
 
-console.log(`已生成 ${written.length} 个页面 → dist/`);
+console.log(`已生成 ${written.length} 个页面 → ${OUT}/`);
 console.log(written.map((f) => '  ' + f).join('\n'));
 if (!origin) console.log('提示：src/site.mjs 中 origin 为空，未生成 sitemap.xml 与 canonical 链接。');

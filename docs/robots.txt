@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wulinjun007.github.io/know-yourself/sitemap.xml

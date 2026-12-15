@@ -18,6 +18,8 @@
 node build.mjs                                 # 生成 dist/（零依赖，Node 18 及以上）
 node check-links.mjs                           # 自检站内链接、锚点、图片、视频
 python3 -m http.server 8080 --directory dist   # 本地预览 → http://localhost:8080/
+
+node build.mjs docs && node check-links.mjs docs   # 重新生成要发布的 docs/ 目录
 ```
 
 没有 `npm install`，没有依赖。改完内容重新执行 `node build.mjs`。
@@ -28,7 +30,7 @@ python3 -m http.server 8080 --directory dist   # 本地预览 → http://localho
 know-yourself/
 ├─ build.mjs                 静态生成器（含中英文字段对齐自检）
 ├─ check-links.mjs           站内链接自检
-├─ .github/workflows/pages.yml   推送后自动构建并部署到 GitHub Pages
+├─ deploy/pages.yml         备用的自动部署工作流（启用方法见下）
 └─ src/
    ├─ site.mjs               品牌、域名、署名、备案、纠错入口
    ├─ content/
@@ -87,11 +89,17 @@ know-yourself/
 
 ## 部署
 
-推送到 `main` 分支后，GitHub Actions 会重新构建、跑一遍链接检查，再发布到 GitHub Pages。启用方式：
+现在用的是“从分支发布”：GitHub Pages 直接读取仓库里的 `docs/` 目录。改完内容后执行 `node build.mjs docs && node check-links.mjs docs`，把 `docs/` 一起提交、推送，一两分钟后生效。
+
+之所以没用自动部署：本机 `gh` 的登录令牌没有 `workflow` 权限，推不了工作流文件。想换成“推送后自动构建”，做两步：
 
 ```bash
-gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow
+gh auth refresh -s workflow            # 在浏览器里完成一次授权
+mkdir -p .github/workflows && git mv deploy/pages.yml .github/workflows/pages.yml
+gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow   # 若已用分支发布过，改用 -X PUT 换成 workflow
 ```
+
+换好之后就可以把 `docs/` 从仓库里删掉，并在 `.gitignore` 里忽略它。
 
 域名在 `src/site.mjs` 的 `origin` 里，改了域名要同步改这里，否则 canonical 和站点地图会指向旧地址。
 

@@ -6,7 +6,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const DIST = join(ROOT, 'dist');
+const DIST = join(ROOT, process.argv[2] || 'dist');
 
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {

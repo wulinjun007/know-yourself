@@ -1,4 +1,5 @@
 node_modules/
 dist/
+# docs/ 是要提交的构建产物：GitHub Pages 从这里发布
 .DS_Store
 *.log
