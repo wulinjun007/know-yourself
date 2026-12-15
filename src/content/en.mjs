@@ -152,7 +152,7 @@ export default {
       },
       {
         h: 'Review and updates',
-        html: '<p>Every topic goes through three steps before publication: writing, medical review and editorial review.</p><ul><li><strong>Medical review</strong> checks that the facts match current guidance.</li><li><strong>Editorial review</strong> checks that the content is accurate, appropriately worded, free of advertising and free of infringement.</li><li><strong>Regular re-checks</strong> happen at least once a year, and sooner when the underlying guidance changes.</li></ul><p>Until an expert reviewer is named, the relevant page clearly shows “Expert review pending”. We never claim a review that has not happened.</p>',
+        html: '<p>Publication of a topic has three steps: writing, medical review and editorial review. All nine topics are written; the last two steps have not been done yet.</p><ul><li><strong>Medical review</strong> checks that the facts match current guidance.</li><li><strong>Editorial review</strong> checks that the content is accurate, appropriately worded, free of advertising and free of infringement.</li><li><strong>Regular re-checks</strong> happen at least once a year, and sooner when the underlying guidance changes.</li></ul><p>Until the reviews are done, the relevant page clearly shows “Expert review pending”. We never claim a review that has not happened.</p>',
       },
       {
         h: 'A note for parents and educators',
@@ -167,8 +167,8 @@ export default {
         html: '<p>If you find an error, something out of date, or a copyright or privacy concern, please contact us at {{contact}}. We will check, fix and reply as soon as we can.</p>',
       },
       {
-        h: 'Operations and font licences',
-        html: '<p>We do not sell goods or services and do not charge users. Operator and filing details, where applicable, appear in the footer.</p><p>The Playfair Display and Plus Jakarta Sans fonts are used under the SIL Open Font License 1.1. The full licences are at <a href="{{root}}assets/licenses/OFL-PlayfairDisplay.txt">OFL-PlayfairDisplay.txt</a> and <a href="{{root}}assets/licenses/OFL-PlusJakartaSans.txt">OFL-PlusJakartaSans.txt</a>.</p>',
+        h: 'Operations',
+        html: '<p>We do not sell goods or services and do not charge users. Operator and filing details, where applicable, appear in the footer.</p>',
       },
     ],
   },
@@ -189,8 +189,8 @@ export default {
         html: '<p>We load no third-party scripts, fonts, analytics or advertising tools. When you follow a link to another website (for example a source or a helpline), that website’s own privacy policy applies.</p>',
       },
       {
-        h: 'Server logs',
-        html: '<p>Like every website, our hosting provider keeps server access logs (such as IP address and time of request) for security and troubleshooting, for a limited period. We do not use these logs for profiling or marketing.</p>',
+        h: 'Hosting and server logs',
+        html: '<p>This site is hosted on GitHub Pages, a service of GitHub, Inc. in the United States. The hosting provider keeps access logs such as IP address, time of request and pages viewed, for security, troubleshooting and operations. Those logs belong to GitHub and are covered by the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub Privacy Statement</a>. This site uses no analytics, so the people who run it cannot see who visited which page.</p>',
       },
       {
         h: 'GDPR, UK GDPR and CCPA',
@@ -202,7 +202,7 @@ export default {
       },
       {
         h: 'Changes to this policy',
-        html: '<p>This policy was last updated on 9 December 2026. If we add a feature such as analytics or a form, we will update this policy and obtain any consent the law requires before launching it.</p>',
+        html: '<p>This policy was last updated on 16 December 2026. If we add a feature such as analytics or a form, we will update this policy and obtain any consent the law requires before launching it.</p>',
       },
     ],
   },

@@ -130,7 +130,7 @@ export default {
       },
       {
         h: '审核与更新',
-        html: '<p>每篇专题经过“编写 → 医学审核 → 合规审核”三道流程后发布。</p><ul><li><strong>医学审核：</strong>核对医学事实是否与最新指南一致。</li><li><strong>合规审核：</strong>检查内容是否真实、表述是否适度、有无广告和侵权。</li><li><strong>定期复核：</strong>至少每年复核一次；所依据的指南有重要更新时及时修订。</li></ul><p>在审核专家署名补齐之前，相应页面会明确显示“待专家审核”，不会以任何名义冒充已审核。</p>',
+        html: '<p>专题的发布流程分三步：编写、医学审核、合规审核。九篇专题目前都写完了，后两步还没有做。</p><ul><li><strong>医学审核：</strong>核对医学事实是否与最新指南一致。</li><li><strong>合规审核：</strong>检查内容是否真实、表述是否适度、有无广告和侵权。</li><li><strong>定期复核：</strong>至少每年复核一次；所依据的指南有重要更新时及时修订。</li></ul><p>在审核完成之前，相应页面会明确显示“待专家审核”，不会以任何名义冒充已审核。</p>',
       },
       {
         h: '给家长和教师',
@@ -145,8 +145,8 @@ export default {
         html: '<p>如果你发现内容有误、已经过时，或有版权、隐私方面的问题，请联系我们：{{contact}}。我们会在收到后尽快核实、处理并回复。</p>',
       },
       {
-        h: '运营信息与字体授权',
-        html: '<p>主办单位、ICP 备案号、公安备案号等信息见页脚。本站不销售商品或服务，不向用户收费。</p><p>本站使用的 Playfair Display 与 Plus Jakarta Sans 字体以 SIL Open Font License 1.1 授权使用，许可证全文见 <a href="{{root}}assets/licenses/OFL-PlayfairDisplay.txt">OFL-PlayfairDisplay.txt</a> 与 <a href="{{root}}assets/licenses/OFL-PlusJakartaSans.txt">OFL-PlusJakartaSans.txt</a>。</p>',
+        h: '运营信息',
+        html: '<p>主办单位、ICP 备案号、公安备案号等信息见页脚。本站不销售商品或服务，不向用户收费。</p>',
       },
     ],
   },
@@ -167,8 +167,8 @@ export default {
         html: '<p>本站不加载任何第三方脚本、字体、统计或广告工具，也不使用网站分析服务。当你点击指向外部网站的链接（例如参考资料、求助机构的官网）后，适用对方网站的隐私政策。</p>',
       },
       {
-        h: '服务器日志',
-        html: '<p>与所有网站一样，网站托管服务商会在服务器上留存访问日志（例如 IP 地址、访问时间），用于安全和故障排查，并按《中华人民共和国网络安全法》的要求留存不少于六个月。我们不会将这些日志用于用户画像或营销。</p>',
+        h: '托管与服务器日志',
+        html: '<p>本站托管在 GitHub Pages，服务商是美国 GitHub, Inc.。托管方会记录访问日志，例如 IP 地址、请求时间和访问的页面，用于安全、故障排查和运营。这些日志归 GitHub 管理，适用<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub 隐私声明</a>。本站没有接入统计工具，维护者看不到谁访问过哪一页。</p>',
       },
       {
         h: '未成年人',
@@ -180,7 +180,7 @@ export default {
       },
       {
         h: '政策更新',
-        html: '<p>本政策最近更新于 2026 年 12 月 9 日。如果网站增加了新功能（例如统计工具、表单），我们会先更新本政策，并按法律要求取得同意后再上线。</p>',
+        html: '<p>本政策最近更新于 2026 年 12 月 16 日。如果网站增加了新功能（例如统计工具、表单），我们会先更新本政策，并按法律要求取得同意后再上线。</p>',
       },
     ],
   },

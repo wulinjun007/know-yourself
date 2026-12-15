@@ -17,6 +17,7 @@
 ```bash
 node build.mjs                                 # 生成 dist/（零依赖，Node 18 及以上）
 node check-links.mjs                           # 自检站内链接、锚点、图片、视频
+node copy-lint.mjs src/content                 # 文案自查：套话、“不是…而是…”句式、长句
 python3 -m http.server 8080 --directory dist   # 本地预览 → http://localhost:8080/
 
 node build.mjs docs && node check-links.mjs docs   # 重新生成要发布的 docs/ 目录
@@ -24,12 +25,15 @@ node build.mjs docs && node check-links.mjs docs   # 重新生成要发布的 do
 
 没有 `npm install`，没有依赖。改完内容重新执行 `node build.mjs`。
 
+构建自己会拦三类错误，任何一类出现都直接失败、不产出：中英文的文案键不一致；某个文案键取到了空值（多半是键名写错）；生成出来的页面里有未定义的值、没有文字的链接、没展开的 `{{占位符}}`、缺 `alt` 的图片。
+
 ## 结构
 
 ```
 know-yourself/
-├─ build.mjs                 静态生成器（含中英文字段对齐自检）
+├─ build.mjs                 静态生成器（含中英文字段对齐自检、输出自检）
 ├─ check-links.mjs           站内链接自检
+├─ copy-lint.mjs             文案自查
 ├─ deploy/pages.yml         备用的自动部署工作流（启用方法见下）
 └─ src/
    ├─ site.mjs               品牌、域名、署名、备案、纠错入口

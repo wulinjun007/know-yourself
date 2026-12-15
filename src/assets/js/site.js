@@ -72,9 +72,9 @@
   doc.querySelectorAll('[data-loop]').forEach(function (video) {
     var frame = video.parentNode;
     var button = frame.querySelector('[data-video-toggle]');
-    var touched = false;
     var inView = !hasIO;
     var loaded = false;
+    var want = !reduce.matches; // 用户或系统对“要不要播”的意愿，与“在不在视口里”分开记
 
     var sync = function (playing) {
       frame.toggleAttribute('data-playing', playing);

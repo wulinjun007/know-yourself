@@ -67,7 +67,7 @@ const zh = {
   explainer: {
     eyebrow: '看动画',
     title: '一次可能接触到 HIV 的事之后，多久能测出来？',
-    intro: '四种 HIV 检测能查出来的时间不一样。这段半分钟的动画按天数把它们排在一起。',
+    intro: '四种 HIV 检测能查出来的时间不一样。这段 10 秒的动画按天数把它们排在一起。',
     lines: [
       '核酸检测：10–33 天',
       '实验室抗原/抗体检测：18–45 天',
@@ -76,7 +76,7 @@ const zh = {
     ],
     note: '窗口期还没过就测，阴性说明不了什么。该哪天去复查，按医生说的做。',
     cta: '去读「性传播感染」里的窗口期部分',
-    mediaNote: '动画没有声音，内容就是右边这四行。',
+    mediaNote: '动画没有声音，内容就是旁边这四行。',
     source: '数据：美国疾控中心（CDC）《Getting Tested for HIV》，2026 年 12 月核对。',
     play: '播放动画',
     pause: '暂停',
@@ -91,14 +91,14 @@ const zh = {
   resourcesTeaser: {
     eyebrow: '开源与全球资源',
     title: '同一件事，别人已经做了哪些。',
-    intro: '我们翻了 GitHub，挑出 {repos} 个许可证清楚、还在维护的开源项目；再列出 {orgs} 个写内容时实际查阅的机构页面。每一个都点开看过。',
+    intro: '我们翻了 GitHub，挑出 {repos} 个许可证清楚的开源项目，最近有没有更新都写在条目里；再列出 {orgs} 个写内容时实际查阅的机构页面。每一个都点开看过。',
     cta: '看完整清单',
     labels: { repos: '个开源项目', orgs: '个机构与工具', date: '核对日期' },
   },
 
   closing: {
     title: '这个站还没做完。',
-    text: '医学审核没有完成，备案信息也还空着。这些我们写在明面上，不藏在页脚。看到错误，欢迎直接告诉我们。',
+    text: '医学审核没有完成，备案信息也还空着。审核状态写在首页顶部和每一篇专题的开头，备案信息在页脚标着“待填写”。看到错误，欢迎直接告诉我们。',
     links: [
       { key: 'about', label: '关于本站' },
       { key: 'changelog', label: '更新与更正' },
@@ -112,7 +112,7 @@ const zh = {
     labels: { org: '主办单位', icp: 'ICP 备案号', police: '公安备案号' },
     todo: '待填写',
     groups: { read: '阅读', about: '关于这个站', filing: '合规' },
-    links: { changelog: '更新记录', colophon: '制作说明', status: '审核状态' },
+    links: { changelog: '更新记录', colophon: '制作说明', status: '审核状态', feedback: '告诉我们一个错误' },
     license: '本站文字与图表的内容许可尚未确定，确定之前保留所有权利。照片与插画的作者和许可写在每张图下面。',
   },
 
@@ -150,7 +150,7 @@ const zh = {
     },
     how: {
       h: '怎么做出来的',
-      html: '<p>内容以结构化文本存放，由一个小脚本生成静态页面，不依赖任何第三方服务，也不加载统计脚本。版式参考了 Apple 的设计规范、GitHub 的 Primer、IBM 的 Carbon 和 Ant Design 里公开写明的字号、间距和动效时长，数字取自它们的官方文档。</p><p>照片和插画只用在许可明确、允许改编的来源，作者和许可证标在每张图下面；不出现可识别的未成年人。图表里的数字与专题正文共用同一份数据。</p>',
+      html: '<p>内容以结构化文本存放，由一个小脚本生成静态页面，不依赖任何第三方服务，也不加载统计脚本。字号、间距和层级参照了 Apple 的设计规范、GitHub 的 Primer、IBM 的 Carbon 和 Ant Design。动效时长的数值取自 Ant Design 的主题源码和 Carbon 公开的动效令牌；Apple 的动效规范只讲原则，不给毫秒数。</p><p>照片和插画只用在许可明确、允许改编的来源，作者和许可证标在每张图下面；不出现可识别的未成年人。图表里的数字与专题正文共用同一份数据。</p>',
     },
   },
 
@@ -234,7 +234,7 @@ const en = {
   explainer: {
     eyebrow: 'Watch',
     title: 'After a possible exposure to HIV, how soon can a test tell?',
-    intro: 'The four kinds of HIV test can detect an infection at different times. This half-minute animation lines them up by day.',
+    intro: 'The four kinds of HIV test can detect an infection at different times. This 10-second animation lines them up by day.',
     lines: [
       'Nucleic acid test (NAT): 10–33 days',
       'Laboratory antigen/antibody test: 18–45 days',
@@ -258,14 +258,14 @@ const en = {
   resourcesTeaser: {
     eyebrow: 'Open source and global resources',
     title: 'What others have already built.',
-    intro: 'We went through GitHub and picked {repos} open-source projects with clear licences that are still maintained, then listed {orgs} organisational pages we actually consulted while writing. Every one of them was opened and checked.',
+    intro: 'We went through GitHub and picked {repos} open-source projects with clear licences; whether each is still being updated is stated on its entry. We also list {orgs} organisational pages we actually consulted while writing. Every one of them was opened and checked.',
     cta: 'See the full list',
     labels: { repos: 'open-source projects', orgs: 'organisations and tools', date: 'checked on' },
   },
 
   closing: {
     title: 'This site is not finished.',
-    text: 'The medical review has not been done and the filing details are still blank. Both are stated here rather than buried in the footer. If you spot an error, please tell us.',
+    text: 'The medical review has not been done and the filing details are still blank. The review status is shown at the top of this page and at the start of every topic; the missing filing details are marked “to be added” in the footer. If you spot an error, please tell us.',
     links: [
       { key: 'about', label: 'About this site' },
       { key: 'changelog', label: 'Updates and corrections' },
@@ -279,7 +279,7 @@ const en = {
     labels: { org: 'Operator', icp: 'ICP filing', police: 'Public security filing' },
     todo: 'to be added',
     groups: { read: 'Read', about: 'About this site', filing: 'Compliance' },
-    links: { changelog: 'Updates', colophon: 'How it is made', status: 'Review status' },
+    links: { changelog: 'Updates', colophon: 'How it is made', status: 'Review status', feedback: 'Tell us about an error' },
     license: 'A licence for the text and charts on this site has not been chosen yet; all rights are reserved until it is. Photographers and licences for photos and illustrations are credited beside each image.',
   },
 
@@ -317,7 +317,7 @@ const en = {
     },
     how: {
       h: 'How it is made',
-      html: '<p>The content lives as structured text and a small script turns it into static pages. Nothing is loaded from third parties and there is no analytics. Type sizes, spacing and animation timings follow values published in the Apple Human Interface Guidelines, GitHub Primer, IBM Carbon and Ant Design, taken from their official documentation.</p><p>Photos and illustrations come only from sources with a clear licence that permits adaptation. The author and licence sit beside every image, and no identifiable minor appears anywhere on the site. Charts share the same data as the topic text.</p>',
+      html: '<p>The content lives as structured text and a small script turns it into static pages. Nothing is loaded from third parties and there is no analytics. Type sizes, spacing and hierarchy follow the conventions of Apple’s Human Interface Guidelines, GitHub Primer, IBM Carbon and Ant Design. Motion durations are taken from Ant Design’s theme source code and Carbon’s public motion tokens; Apple’s guidance on motion sets principles only and gives no timings.</p><p>Photos and illustrations come only from sources with a clear licence that permits adaptation. The author and licence sit beside every image, and no identifiable minor appears anywhere on the site. Charts share the same data as the topic text.</p>',
     },
   },
 

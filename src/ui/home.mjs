@@ -1,6 +1,6 @@
 import { esc, rel, langPath } from './layout.mjs';
 import { icon } from './icons.mjs';
-import { photo, photoSrc, loopVideo, unitChart, donutChart, rangeBar, windowChart, sourceLink, hasPhoto } from './visuals.mjs';
+import { photo, photoPreload, loopVideo, LEAD_SIZES, HELP_SIZES, unitChart, donutChart, rangeBar, windowChart, sourceLink, hasPhoto } from './visuals.mjs';
 import { checked, checkedLabel, cycle, hpv, failure } from '../content/data.mjs';
 
 let resources = null;
@@ -95,7 +95,7 @@ export function homeBody(ctx, lang, ui, topics) {
     .map((t, i) => {
       const d = t[lang];
       return `<a class="feature-card${i === 0 ? ' feature-card--lead' : ''}" href="${topicHref(t.slug)}">
-  <span class="feature-media">${photo(photoTag(t), lang, dir, { ratio: i === 0 ? 'ar-16x9' : 'ar-3x2', className: 'feature-photo' })}</span>
+  <span class="feature-media">${photo(photoTag(t), lang, dir, { ratio: i === 0 ? 'ar-16x9' : 'ar-3x2', className: 'feature-photo', sizes: i === 0 ? LEAD_SIZES : undefined })}</span>
   <span class="feature-body"><span class="meta-chip">${esc(meta(t))}</span><span class="feature-title">${esc(d.cardTitle)}</span><span class="feature-text">${esc(d.summary)}</span><span class="more">${esc(ui.topicPage.read)}${icon('arrowRight')}</span></span>
 </a>`;
     })
@@ -227,7 +227,7 @@ ${explainer}
       <p class="eyebrow">${esc(ui.help.eyebrow)}</p>
       <h2 id="help-title">${esc(ui.help.title)}</h2>
       <p class="section-intro">${esc(ui.help.intro)}</p>
-      ${photo('help', lang, dir, { ratio: 'ar-3x2', className: 'help-photo' })}
+      ${photo('help', lang, dir, { ratio: 'ar-3x2', className: 'help-photo', sizes: HELP_SIZES })}
       <p class="callout callout--urgent">${icon('alert')}<span>${ui.help.note}</span></p>
     </div>
     <div class="help-groups">
@@ -264,6 +264,6 @@ ${helpGroups}
     description: ui.metaDescription,
     body,
     social: ui.social,
-    preload: hasPhoto('hero') ? photoSrc('hero', dir) : undefined,
+    preload: photoPreload('hero', dir),
   };
 }

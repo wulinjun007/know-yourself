@@ -1,5 +1,5 @@
 /* 资源页：GitHub 开源项目、国际机构的一手页面、做站时参照的规范。
-   项目数据（Star、许可证、最近推送）取自 GitHub API，检索于 2026-12-14；
+   项目数据（Star、许可证、最近推送）取自 GitHub API，2026-12-16 重新取过；
    链接在 2026-12-16 用浏览器之外的抓取工具逐个打开核对过。
    入选标准写在页面末尾的“怎么筛的”里。 */
 
@@ -9,15 +9,15 @@ export default {
   repos: [
     { owner: 'getify', name: 'youperiod.app', stars: 461, license: 'MIT', pushed: '2023-09-15', cat: 'cycle', note: { zh: '2023 年后没有更新', en: 'No updates since 2023' },
       desc: { zh: '不建账号、数据只留在手机上的经期记录应用。', en: 'A period tracking app with no accounts, where the data never leaves the phone.' } },
-    { owner: 'ovumcy', name: 'ovumcy-web', stars: 153, license: 'AGPL-3.0', pushed: '2026-12-13', cat: 'cycle',
+    { owner: 'ovumcy', name: 'ovumcy-web', stars: 153, license: 'AGPL-3.0', pushed: '2026-12-15', cat: 'cycle',
       desc: { zh: '可以自己部署的经期记录工具，围绕隐私来设计。', en: 'A self-hosted menstrual cycle tracker designed around privacy.' } },
-    { owner: 'moncycle-app', name: 'MCA-backend-and-API', stars: 24, license: 'AGPL-3.0', pushed: '2026-12-09', cat: 'cycle',
+    { owner: 'moncycle-app', name: 'MCA-backend-and-API', stars: 24, license: 'AGPL-3.0', pushed: '2026-12-15', cat: 'cycle',
       desc: { zh: '按身体症状记录周期的应用，面向自然避孕法。', en: 'A symptom-based cycle tracking app for natural family planning.' } },
     { owner: 'rubyforgood', name: 'human-essentials', stars: 602, license: 'MIT', pushed: '2026-12-13', cat: 'access',
       desc: { zh: '给纸尿裤和经期用品公益银行用的库存管理系统。', en: 'Inventory management for diaper and period-supply banks.' } },
     { owner: 'codeforkansascity', name: 'I-Got-Mine', stars: 6, license: 'MIT', pushed: '2026-08-16', cat: 'access',
       desc: { zh: '把美国堪萨斯城的免费性健康服务汇总给居民的开源站点。', en: 'An open-source site that connects Kansas City residents with free sexual health services.' } },
-    { owner: 'Dan-Nobre', name: 'EducaSexo', stars: 6, license: 'MIT', pushed: '2024-05-24', cat: 'edu',
+    { owner: 'Dan-Nobre', name: 'EducaSexo', stars: 6, license: 'MIT', pushed: '2024-05-24', cat: 'edu', note: { zh: '2024 年后没有更新', en: 'No updates since 2024' },
       desc: { zh: '巴西的性教育科普应用，用 Swift 写的。', en: 'A sex education app from Brazil, written in Swift.' } },
     { owner: 'DrZAIER', name: 'CSE-AI-Exploratory-Study', stars: 0, license: 'MIT', pushed: '2026-11-30', cat: 'research',
       desc: { zh: '一项研究的去身份数据、代码和图表：让 AI 回答全面性教育的问题，答得怎么样。', en: 'De-identified data, code and figures from a study of how well AI answers questions about comprehensive sexuality education.' } },
@@ -44,10 +44,11 @@ export default {
     { name: 'AMAZE', host: 'amaze.org', url: 'https://amaze.org/', desc: { zh: '用动画讲青春期和性教育，有多种语言版本。', en: 'Animated videos about puberty and sex education, in many languages.' } },
     { name: 'Brook', host: 'brook.org.uk', url: 'https://www.brook.org.uk/', desc: { zh: '英国面向年轻人的性健康公益机构。', en: 'A UK charity for young people’s sexual health.' } },
     { name: 'Bedsider', host: 'bedsider.org', url: 'https://www.bedsider.org/', desc: { zh: '美国的避孕科普站，把各种方法放在一起对比。', en: 'A US site that puts every contraceptive method side by side.' } },
-    { name: 'RFSU', host: 'rfsu.se', url: 'https://www.rfsu.se/en/', desc: { zh: '瑞典性教育协会的英文页面。', en: 'The English pages of the Swedish Association for Sexuality Education.' } },
+    { name: 'RFSU', host: 'rfsu.se', url: 'https://www.rfsu.se/en/about/', desc: { zh: '瑞典性教育协会的英文页面。', en: 'The English pages of the Swedish Association for Sexuality Education.' } },
     { name: 'Be in the Know', host: 'beintheknow.org', url: 'https://www.beintheknow.org/', desc: { zh: '面向全球的艾滋病与性健康科普。', en: 'Global information on HIV and sexual health.' } },
     { name: 'Sex, Etc.', host: 'sexetc.org', url: 'https://www.sexetc.org/', desc: { zh: '美国一本由青少年自己撰写的性教育杂志。', en: 'A US sex education magazine written by teenagers themselves.' } },
-    { name: 'MedlinePlus · Puberty', host: 'medlineplus.gov', url: 'https://medlineplus.gov/puberty.html', desc: { zh: '美国国家医学图书馆的青春期条目。', en: 'The US National Library of Medicine entry on puberty.' } },
+    { name: 'MedlinePlus · Puberty', host: 'medlineplus.gov', url: 'https://medlineplus.gov/puberty.html', desc: { zh: '美国国家医学图书馆的青春期条目。2026 年 12 月本站更新时这个链接打不开，原因没有查明。', en: 'The US National Library of Medicine entry on puberty. When this site was updated in December 2026 the link did not open; the cause was not identified.' } },
+    { name: 'NICHD · Puberty', host: 'nichd.nih.gov', url: 'https://www.nichd.nih.gov/health/topics/puberty', desc: { zh: '美国国立儿童健康与人类发展研究所的青春期条目，写明了通常开始的年龄范围。', en: 'The US institute for child health on puberty, including the ages at which it usually starts.' } },
     { name: 'UNAIDS', host: 'unaids.org', url: 'https://www.unaids.org/en', desc: { zh: '联合国艾滋病规划署，全球疫情数据。', en: 'Global HIV figures from the Joint United Nations Programme on HIV/AIDS.' } },
     { name: 'IPPF', host: 'ippf.org', url: 'https://www.ippf.org/', desc: { zh: '国际计划生育联合会，可以按国家找到当地的会员机构。', en: 'A federation you can search by country to find a local member association.' } },
     { name: 'Guttmacher Institute', host: 'guttmacher.org', url: 'https://www.guttmacher.org/', desc: { zh: '性健康与生殖健康领域的研究机构。', en: 'A research institute for sexual and reproductive health.' } },
@@ -57,9 +58,9 @@ export default {
 
   design: [
     { name: 'Apple · Human Interface Guidelines · Motion', url: 'https://developer.apple.com/design/human-interface-guidelines/motion', desc: { zh: '只讲原则、不给毫秒数：动效要有目的、要简短准确、必须是可选的。', en: 'Principles only, no millisecond values: motion must be purposeful, brief and optional.' } },
-    { name: 'Ant Design · motion.ts 与主题令牌', url: 'https://github.com/ant-design/ant-design/blob/master/components/theme/themes/seed.ts', desc: { zh: '快 0.1 秒、中 0.2 秒、慢 0.3 秒，以及两条默认曲线。本站的时长和曲线取自这里。', en: 'Fast 0.1s, mid 0.2s, slow 0.3s, plus two default curves. This site’s timings and curves come from here.' } },
+    { name: 'Ant Design · 主题令牌（seed.ts）', url: 'https://github.com/ant-design/ant-design/blob/master/components/theme/themes/seed.ts', desc: { zh: '快 0.1 秒、中 0.2 秒、慢 0.3 秒，以及两条默认曲线。本站的时长和曲线取自这里。', en: 'Fast 0.1s, mid 0.2s, slow 0.3s, plus two default curves. This site’s timings and curves come from here.' } },
     { name: 'IBM · Carbon · motion.tokens.json', url: 'https://github.com/carbon-design-system/carbon/blob/main/packages/motion/tokens/motion.tokens.json', desc: { zh: '70 到 700 毫秒的六档时长，进场和出场各一套曲线。', en: 'Six durations from 70 to 700ms, with separate entrance and exit curves.' } },
-    { name: 'GitHub · Primer', url: 'https://primer.style/primitives/', desc: { zh: '间距和组件状态的做法。它没有公开动效时长令牌，所以时长没有照它。', en: 'Spacing and component states. It publishes no motion duration tokens, so timings were not taken from it.' } },
+    { name: 'GitHub · Primer', url: 'https://primer.style/primitives/storybook/', desc: { zh: '间距和组件状态的做法。它没有公开动效时长令牌，所以时长没有照它。', en: 'Spacing and component states. It publishes no motion duration tokens, so timings were not taken from it.' } },
     { name: 'Radix · Colors', url: 'https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale', desc: { zh: '一条色阶分 12 步、每一步管什么用处。', en: 'What each of the 12 steps in a colour scale is for.' } },
     { name: 'sindresorhus/awesome · awesome.md', url: 'https://github.com/sindresorhus/awesome/blob/main/awesome.md', desc: { zh: 'GitHub 上“精选清单”的写法规范，这一页的清单照它来。', en: 'How curated lists on GitHub are meant to be written. This page follows it.' } },
     { name: 'blader/humanizer', url: 'https://github.com/blader/humanizer', desc: { zh: '一份开源的“去掉 AI 写作腔”规则，文案自查时用来对照。', en: 'An open-source set of rules for removing AI writing patterns, used to check the copy here.' } },
@@ -72,11 +73,11 @@ export default {
     headline: '同一件事，别人已经做了哪些。',
     lead: '两份清单：GitHub 上的开源项目，和我们写内容时实际查阅的机构页面。每一条都点开核过。',
     reposTitle: 'GitHub 上的开源项目',
-    reposIntro: '只列许可证清楚、和这个主题直接相关的。Star 数和最近推送时间是 2026 年 12 月 14 日从 GitHub API 取的。',
+    reposIntro: '只列许可证清楚、和这个主题直接相关的。Star 数和最近推送时间是 2026 年 12 月 16 日从 GitHub API 取的。',
     orgsTitle: '国际组织和一手资料',
     orgsIntro: '这些是我们写专题时查阅的页面。它们的指南更新了，我们的内容也该跟着改。',
     designTitle: '做这个站时参照的规范',
-    designIntro: '字号、间距、动效时长的数值，来自这些规范的官方文档。',
+    designIntro: '字号、间距和动效的做法参照这些规范；动效时长的数值取自其中两份公开的源码文件。',
     methodTitle: '怎么筛的',
     criteria: [
       '和性与生殖健康直接相关，能承接一件具体的事：记录周期、找到服务、做研究、做教育。',
@@ -86,7 +87,7 @@ export default {
       'Star 数只用来排序，不用来判断好坏。',
     ],
     methodNote: '发现哪个项目归档了、许可证变了，或者链接打不开了，到仓库提一个 Issue。',
-    copy: { stars: 'Star', pushed: '最近推送', checked: '链接核对于', source: '数据来自 GitHub API，2026-12-14', methodLink: '怎么筛的' },
+    copy: { stars: 'Star', pushed: '最近推送', checked: '链接核对于', source: '数据来自 GitHub API，2026-12-16', methodLink: '怎么筛的' },
     cats: { cycle: '经期与生育健康', access: '服务与公益', edu: '教育', research: '研究与数据' },
   },
 
@@ -97,11 +98,11 @@ export default {
     headline: 'What others have already built.',
     lead: 'Two lists: open-source projects on GitHub, and the organisational pages we actually consulted while writing. Every entry was opened and checked.',
     reposTitle: 'Open-source projects on GitHub',
-    reposIntro: 'Only projects with a clear licence that are directly on topic. Stars and last-push dates come from the GitHub API on 14 December 2026.',
+    reposIntro: 'Only projects with a clear licence that are directly on topic. Stars and last-push dates come from the GitHub API on 16 December 2026.',
     orgsTitle: 'International organisations and first-hand sources',
     orgsIntro: 'These are the pages we consulted for the topics. When their guidance changes, our content should change with it.',
     designTitle: 'The standards this site follows',
-    designIntro: 'Type sizes, spacing and animation timings are taken from these official documents.',
+    designIntro: 'Type sizes, spacing and motion follow these standards; the motion durations are taken from two public source files among them.',
     methodTitle: 'How the list was compiled',
     criteria: [
       'Directly about sexual and reproductive health, and does one concrete job: tracking cycles, finding services, research, or education.',
@@ -111,7 +112,7 @@ export default {
       'Stars are used only for ordering, not as a verdict on quality.',
     ],
     methodNote: 'If a project has been archived, its licence has changed, or a link no longer works, open an Issue in the repository.',
-    copy: { stars: 'Stars', pushed: 'last push', checked: 'Links checked on', source: 'Data from the GitHub API, 14 Dec 2026', methodLink: 'How the list was compiled' },
+    copy: { stars: 'Stars', pushed: 'last push', checked: 'Links checked on', source: 'Data from the GitHub API, 16 Dec 2026', methodLink: 'How the list was compiled' },
     cats: { cycle: 'Periods and fertility', access: 'Services and non-profits', edu: 'Education', research: 'Research and data' },
   },
 };

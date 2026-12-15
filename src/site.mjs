@@ -7,8 +7,11 @@ export const site = {
   /* 正式域名（含协议，结尾不加斜杠）。用于生成 canonical、hreflang 与 sitemap.xml。 */
   origin: 'https://wulinjun007.github.io/know-yourself',
 
-  /* 内容最近核对日期（YYYY-MM-DD） */
+  /* 内容最近核对日期（YYYY-MM-DD）。改版式、改代码不算核对；只有重新对着出处读过内容才改它 */
   updated: '2026-12-14',
+
+  /* 页面最近修改日期（YYYY-MM-DD）。用于站点地图和结构化数据里的“最后修改” */
+  modified: '2026-12-16',
 
   /* 编写者署名。name 为空时页面显示“待署名”。
      示例：{ name: '张三', title: '健康科普编辑' } */

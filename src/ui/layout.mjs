@@ -5,7 +5,13 @@ import { icon } from './icons.mjs';
 export const BOOT = "document.documentElement.classList.add('js')";
 
 const ENTITY = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-export const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ENTITY[c]);
+/** 转义。文案键名写错时取到的是 undefined；在这里报错并带上调用位置，不让它变成页面上的空白或 “undefined”。 */
+export const esc = (s) => {
+  if (s === undefined || s === null) {
+    throw new Error(`esc()：收到 ${s}，多半是文案键名写错\n${new Error().stack.split('\n').slice(2, 4).join('\n')}`);
+  }
+  return String(s).replace(/[&<>"']/g, (c) => ENTITY[c]);
+};
 
 /** 从当前页面目录指向目标路径的相对链接。目录路径以 / 结尾。 */
 export function rel(from, to) {
@@ -42,12 +48,13 @@ function header(ctx, lang, ui, dir, altHref) {
   ];
   const altLang = lang === 'zh' ? 'en' : 'zh-CN';
   const altLabel = lang === 'zh' ? 'EN' : '中文';
-  const altAria = lang === 'zh' ? 'Switch to English' : '切换到中文';
+  // 可访问名称以可见文字开头（WCAG 2.5.3）：读屏软件念出来的，要包含眼睛看到的那几个字
+  const altAria = `${altLabel} · ${ui.langSwitch.aria}`;
   return `<header class="site-header" data-header>
   <div class="container header-inner">
-    <a class="brand" href="${home}" aria-label="${esc(site.brandZh)} ${esc(site.brandEn)} — ${esc(ui.nav.home)}">
-      <span class="brand-mark" aria-hidden="true">知</span>
-      <span class="brand-name"><b lang="zh-CN">${esc(site.brandZh)}</b><span lang="en">${esc(site.brandEn)}</span></span>
+    <a class="brand" href="${home}">
+      <span class="brand-mark">知</span>
+      <span class="brand-name"><b lang="zh-CN">${esc(site.brandZh)}</b><span lang="en">${esc(site.brandEn)}</span></span><span class="vh">${esc(ui.nav.home)}</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
       ${icon('menu', 'nav-toggle-open')}${icon('close', 'nav-toggle-close')}<span>${esc(ui.nav.menu)}</span>
@@ -126,7 +133,7 @@ function footer(ctx, lang, ui, dir) {
  * @param path     本页对应的中文路径（canonical、hreflang 用）
  * @param altPath  语言切换目标路径
  * @param article  是否为文章页（输出 Article 结构化数据）
- * @param preload  首屏图片的相对路径，有则预加载
+ * @param preload  首屏照片的预加载标记（photoPreload 生成），没有则不输出
  */
 export function page(ctx, lang, ui, { dir, path, altPath, title, description, body, noindex = false, article = false, preload, social }) {
   const { site } = ctx;
@@ -156,7 +163,7 @@ export function page(ctx, lang, ui, { dir, path, altPath, title, description, bo
         name: title,
         description,
         inLanguage: htmlLang,
-        dateModified: site.updated,
+        dateModified: site.modified ?? site.updated,
         isPartOf: { '@id': `${origin}/#website` },
         publisher: org,
         ...(article ? { reviewedBy: site.reviewer.name ? { '@type': 'Person', name: site.reviewer.name, jobTitle: site.reviewer.title } : undefined } : {}),
@@ -192,12 +199,12 @@ export function page(ctx, lang, ui, { dir, path, altPath, title, description, bo
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="referrer" content="no-referrer">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+${description ? `<meta name="description" content="${esc(description)}">` : ''}
 <meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1514" media="(prefers-color-scheme: dark)">
 ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="${FAVICON}">
-${preload ? `<link rel="preload" as="image" type="image/webp" href="${preload}">` : ''}
+${preload || ''}
 <link rel="stylesheet" href="${css}">
 ${seo}
 <script>${BOOT}</script>

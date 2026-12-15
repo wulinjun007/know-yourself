@@ -3,7 +3,7 @@
    - 中文：/            英文：/en/
    - 专题：/topics/<slug>/   英文：/en/topics/<slug>/
    - 所有链接与资源均为相对路径，可部署在任意域名或子路径下 */
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -105,6 +105,24 @@ for (const lang of ['zh', 'en']) {
 const notFound = notFoundPage(ctx, ui);
 write(notFound.out, page(ctx, 'zh', ui.zh, { ...notFound, altPath: '/404.html' }));
 
+// 输出自检：这几样东西一旦出现在页面里，访客一眼就能看见，所以构建直接失败，不产出
+const BAD = [
+  [/undefined|\[object Object\]|>NaN</, '未定义的值（键名写错，或占位符没有替换）'],
+  [/<a\b[^>]*>\s*<\/a>/, '没有文字的链接'],
+  [/\{\{|\}\}/, '没有展开的 {{占位符}}'],
+  [/<img\b(?![^>]*\balt=)[^>]*>/, '缺少 alt 的图片'],
+  [/\b(?:href|src|poster)="#"/, '指向本页顶端的空链接'],
+];
+const defects = written.flatMap((f) => {
+  const html = readFileSync(join(DIST, f), 'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');   // 只查正文；脚本里的 JSON 会含 “}}”
+  return BAD.filter(([re]) => re.test(html)).map(([, name]) => `${f}：${name}`);
+});
+if (defects.length) {
+  console.error(`输出自检发现 ${defects.length} 处问题：\n` + defects.map((d) => '  ✗ ' + d).join('\n'));
+  process.exit(1);
+}
+console.log(`输出自检：${written.length} 个页面，未发现未定义的值、空链接或未展开的占位符`);
+
 cpSync(join(ROOT, 'src/assets'), join(DIST, 'assets'), { recursive: true });
 
 const origin = site.origin ? site.origin.replace(/\/$/, '') : '';
@@ -115,7 +133,7 @@ if (origin) {
   writeFileSync(
     join(DIST, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-      .map((u) => `  <url><loc>${origin}/${u}</loc><lastmod>${site.updated}</lastmod></url>`)
+      .map((u) => `  <url><loc>${origin}/${u}</loc><lastmod>${site.modified ?? site.updated}</lastmod></url>`)
       .join('\n')}\n</urlset>\n`
   );
 }

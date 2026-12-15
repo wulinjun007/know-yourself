@@ -1,6 +1,6 @@
 import { esc, rel, langPath } from './layout.mjs';
 import { icon } from './icons.mjs';
-import { photo, hasPhoto } from './visuals.mjs';
+import { photo, photoPreload, hasPhoto, ARTICLE_SIZES } from './visuals.mjs';
 import { checkedLabel } from '../content/data.mjs';
 
 /* 有照片的专题。其余专题不放图，免得为了“有图”硬配。 */
@@ -33,7 +33,9 @@ export function topicPage(ctx, lang, ui, topic, index, prev, next) {
   const to = (p = '') => rel(here, langPath(lang, p));
   const reviewed = Boolean(site.reviewer.name);
   const tag = TOPIC_PHOTO[topic.slug];
-  const figure = tag && hasPhoto(tag) ? photo(tag, lang, here, { ratio: 'ar-21x9', className: 'article-figure' }) : '';
+  const hasFigure = Boolean(tag && hasPhoto(tag));
+  // 文章首图通常就是这一页最后画出来的大块内容，所以不等懒加载，直接取、提前取
+  const figure = hasFigure ? photo(tag, lang, here, { ratio: 'ar-21x9', className: 'article-figure', eager: true, sizes: ARTICLE_SIZES }) : '';
 
   const tocItems = t.sections.map((s) => `<li><a href="#${s.id}">${esc(s.h)}</a></li>`).join('');
   const sections = t.sections
@@ -129,5 +131,6 @@ ${sections}
     description: t.description,
     body,
     article: true,
+    preload: hasFigure ? photoPreload(tag, here, ARTICLE_SIZES) : '',
   };
 }

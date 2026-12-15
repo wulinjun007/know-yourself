@@ -94,6 +94,7 @@ export default {
     ],
     sources: [
       { org: 'NHS', title: 'Early or delayed puberty', url: 'https://www.nhs.uk/conditions/early-or-delayed-puberty/' },
+      { org: 'NICHD', title: 'Puberty', url: 'https://www.nichd.nih.gov/health/topics/puberty' },
       { org: 'MedlinePlus', title: 'Puberty', url: 'https://medlineplus.gov/puberty.html' },
       {
         org: 'ACOG',
@@ -201,6 +202,7 @@ export default {
     ],
     sources: [
       { org: 'NHS', title: 'Early or delayed puberty', url: 'https://www.nhs.uk/conditions/early-or-delayed-puberty/' },
+      { org: 'NICHD', title: 'Puberty', url: 'https://www.nichd.nih.gov/health/topics/puberty' },
       { org: 'MedlinePlus', title: 'Puberty', url: 'https://medlineplus.gov/puberty.html' },
       { org: 'ACOG', title: 'Your First Period (FAQ049)', url: 'https://www.acog.org/womens-health/faqs/your-first-period' },
       { org: 'ACOG', title: 'Vulvovaginal Health', url: 'https://www.acog.org/womens-health/faqs/vulvovaginal-health' },

@@ -13,25 +13,38 @@ try {
 
 export const hasPhoto = (tag) => credits.some((c) => c.use.includes(tag));
 const find = (tag) => credits.find((c) => c.use.includes(tag));
+const HERO_SIZES = '(min-width: 900px) 52vw, 100vw';
+// 首页各图的宽度 2026-12-16 实测：窄于 1000px 时都占满版心（768 宽屏 692px、900 宽屏 821px），1000px 以上才分栏，
+// 主卡片约 55vw、小卡片约 400px、求助区配图约 40vw。只有 800 和 1600 两档文件，声明窄了就会取小图再放大。
+export const CARD_SIZES = '(min-width: 1000px) 400px, 100vw';
+export const LEAD_SIZES = '(min-width: 1000px) 55vw, 100vw';
+export const HELP_SIZES = '(min-width: 1000px) 40vw, 100vw';
+// 专题页文章首图占满版心。2026-12-16 实测宽度：390 宽屏 343px、768 → 692px、1024 → 945px、1280 以上 1116px。
+// 声明得比实际窄，浏览器就会只取小一档的文件再放大，高分屏上发糊。
+export const ARTICLE_SIZES = '(min-width: 1300px) 1116px, 90vw';
 
 /** 照片。成品约定：assets/img/<id>-800.webp|1600.webp|800.jpg|1600.jpg，署名来自 credits.mjs */
-export function photo(tag, lang, dir, { ratio = 'ar-3x2', eager = false, className = '' } = {}) {
+export function photo(tag, lang, dir, { ratio = 'ar-3x2', eager = false, className = '', sizes } = {}) {
   const c = find(tag);
   if (!c) return '';
   const base = rel(dir, `/assets/img/${c.id}`);
-  const sizes = eager ? '(min-width: 900px) 52vw, 100vw' : '(min-width: 760px) 400px, 100vw';
+  const set = sizes ?? (eager ? HERO_SIZES : CARD_SIZES);
   return `<figure class="figure ${ratio}${className ? ` ${className}` : ''}">
   <picture>
-    <source type="image/webp" srcset="${base}-800.webp 800w, ${base}-1600.webp 1600w" sizes="${sizes}">
-    <img src="${base}-800.jpg" srcset="${base}-1600.jpg 1600w" sizes="${sizes}" width="${c.width}" height="${c.height}" alt="${esc(c.alt[lang])}"${eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"'}>
+    <source type="image/webp" srcset="${base}-800.webp 800w, ${base}-1600.webp 1600w" sizes="${set}">
+    <img src="${base}-800.jpg" srcset="${base}-1600.jpg 1600w" sizes="${set}" width="${c.width}" height="${c.height}" alt="${esc(c.alt[lang])}"${eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"'}>
   </picture>
   <figcaption><span class="cap">${esc(c.caption[lang])}</span><span class="credit"><span class="credit-full">${esc(lang === 'zh' ? '图：' : 'Photo: ')}${esc(c.author)} · ${esc(c.license)}</span><span class="credit-short">${esc(c.author)} · ${esc(c.license)}</span></span></figcaption>
 </figure>`;
 }
 
-export const photoSrc = (tag, dir) => {
+/** 首屏照片的预加载标记。候选集和 sizes 与上面 <picture> 的保持一致，
+    否则浏览器提前取到的文件和最后显示的不是同一张，等于白下载一次。 */
+export const photoPreload = (tag, dir, sizes = HERO_SIZES) => {
   const c = find(tag);
-  return c ? rel(dir, `/assets/img/${c.id}-800.webp`) : '';
+  if (!c) return '';
+  const base = rel(dir, `/assets/img/${c.id}`);
+  return `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${base}-800.webp 800w, ${base}-1600.webp 1600w" imagesizes="${sizes}">`;
 };
 
 /** 自制的循环动画（无声）。没有 JS 或系统要求减少动态时，只显示静帧。 */

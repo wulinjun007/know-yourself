@@ -34,8 +34,7 @@ export function staticPage(ctx, lang, ui, key, slug, extraBlocks = []) {
       ? `<a href="${esc(ctx.site.feedbackUrl)}" rel="noopener noreferrer">${esc(ui.footer.links.feedback)}</a>`
       : `<span data-todo>${esc(ui.contactTodo)}</span>`;
   const expand = (html) => html.replaceAll('{{root}}', root).replaceAll('{{contact}}', contact);
-  // 原来的“字体授权”一段随网页字体一起去掉
-  const blocks = [...data.blocks.filter((b) => !/字体|font/i.test(b.h)), ...extraBlocks];
+  const blocks = [...data.blocks, ...extraBlocks];
   const body = `
 <article class="article article-static">
   <div class="container article-static-inner">
@@ -223,7 +222,9 @@ export function notFoundPage(ctx, ui) {
   ${both((u) => `<p lang="${u.htmlLang}">${esc(u.notFound.text)}</p>`).join('\n')}
   <div class="btn-row">
     <a class="btn btn--primary" href="${homeZh}" lang="zh-CN">${esc(ui.zh.notFound.home)}</a>
+    <a class="btn btn--ghost" href="./scenarios/" lang="zh-CN">${esc(ui.zh.nav.scenarios)}</a>
     <a class="btn btn--ghost" href="${homeEn}" lang="en">${esc(ui.en.notFound.home)}</a>
+    <a class="btn btn--ghost" href="./en/scenarios/" lang="en">${esc(ui.en.nav.scenarios)}</a>
   </div>
 </section>`;
   return {
