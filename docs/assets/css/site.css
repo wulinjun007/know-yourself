@@ -60,6 +60,7 @@
   --s-2: 0.5rem;
   --s-3: 0.75rem;
   --s-4: 1rem;
+  --s-5: 1.25rem;   /* 2026-12-16 之前漏定义了这一档，22 处引用它的声明在浏览器里被静默丢弃 */
   --s-6: 1.5rem;
   --s-8: 2rem;
   --s-10: 2.5rem;
@@ -252,8 +253,17 @@ h2 { font-size: var(--text-2xl); line-height: 1.25; font-weight: 650; letter-spa
 .rb-labels { position: relative; display: block; height: 1.4em; font-size: 0.7rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .rb-labels span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 .rb-labels .rb-0 { left: 0; transform: none; }
-.rb-labels .rb-avg { left: 46.67%; transform: translateX(-50%); color: var(--ink); font-weight: 600; }
+.rb-labels .rb-avg { transform: translateX(-50%); color: var(--ink); font-weight: 600; }
 .rb-labels .rb-60 { right: 0; transform: none; }
+/* 大卡片里的范围条：条更高，两端各标一个数。横线被拉伸后竖向变粗、竖线横向变粗，线宽按拉伸比例调细 */
+.rangebar--large svg { height: 11.5rem; }
+.rangebar--large .axis { stroke-width: 0.25; }
+.rangebar--large .avg { stroke-width: 0.18; }
+.rb-ends { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: var(--text-s); font-weight: 650; color: var(--accent); font-variant-numeric: tabular-nums; }
+.rangebar--large .rb-labels { font-size: var(--text-s); }
+.stat-points { display: grid; gap: 0.45rem; margin-top: var(--s-4); list-style: none; padding: 0; }
+.stat-points li { display: flex; gap: 0.6rem; font-size: var(--text-m); line-height: 1.5; color: var(--ink-2); }
+.stat-points li::before { content: ''; flex: none; width: 0.42em; height: 0.42em; margin-top: 0.5em; border-radius: 50%; background: var(--accent); }
 
 .window-chart { display: grid; gap: 0.5rem; font-variant-numeric: tabular-nums; }
 .wc-axis, .wc-row { display: grid; grid-template-columns: minmax(8.5em, 13em) minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; }
@@ -315,7 +325,8 @@ h2 { font-size: var(--text-2xl); line-height: 1.25; font-weight: 650; letter-spa
 @media (min-width: 901px) {
   .stat-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto auto; }
   .stat-card:first-child { grid-row: span 2; }
-  .stat-card:first-child .stat-value { font-size: clamp(3rem, 2rem + 2.6vw, 4.5rem); }
+  .stat-card:first-child .stat-value { font-size: clamp(3.25rem, 2rem + 3.2vw, 5.25rem); }
+  .stat-card:first-child .stat-points { margin-block: var(--s-5) var(--s-8); }
   .stat-card:first-child .rangebar { max-width: none; }
   .stat-card:first-child > h3 { font-size: var(--text-l); }
 }
@@ -342,6 +353,13 @@ h2 { font-size: var(--text-2xl); line-height: 1.25; font-weight: 650; letter-spa
 /* 署名条：图底整条，允许换行，作者和许可证都要完整可读 */
 .feature-photo figcaption { position: absolute; right: 0; bottom: 0; left: 0; margin: 0; padding: 1.8rem 0.75rem 0.6rem; justify-content: flex-end; color: #f1f3ee; background: linear-gradient(transparent, rgba(13, 29, 25, 0.78)); border-radius: 0 0 var(--radius-l) var(--radius-l); }
 .feature-photo .credit { padding: 0.2em 0.55em; border-radius: var(--pill); background: rgba(13, 29, 25, 0.62); color: #f1f3ee; }
+/* 横向小卡片：图只有一百多像素宽，署名叠在图上会折行。改放到图下面，作者和许可都保留 */
+@media (min-width: 901px) {
+  .feature-card:not(.feature-card--lead) .feature-photo { display: flex; flex-direction: column; }
+  .feature-card:not(.feature-card--lead) .feature-photo picture { flex: 1 1 auto; min-height: 0; }
+  .feature-card:not(.feature-card--lead) .feature-photo figcaption { position: static; padding: 0.4rem 0.7rem 0.55rem; background: none; justify-content: flex-start; }
+  .feature-card:not(.feature-card--lead) .feature-photo .credit { padding: 0; background: none; color: var(--ink-3); font-size: var(--text-xs); line-height: 1.35; }
+}
 .feature-body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; min-width: 0; }
 .feature-card--lead .feature-body { padding: var(--s-5) var(--s-6) var(--s-6); }
 .feature-title { font-size: var(--text-xl); line-height: 1.3; font-weight: 650; }
@@ -586,11 +604,12 @@ h2 { font-size: var(--text-2xl); line-height: 1.25; font-weight: 650; letter-spa
   .hero .figure, .hero-fallback { order: 2; }
   .hero .ar-4x5 picture { aspect-ratio: 16 / 10; border-radius: var(--radius-l) var(--radius-l) 0 0; }
   .stat-grid { grid-template-columns: minmax(0, 1fr); }
-  .stat-card { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 var(--s-6); }
+  .stat-card { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); }   /* 行间距不能为 0，否则图表的刻度文字会贴住下面的标题 */
   .stat-card .stat-value { width: 100%; }
   .stat-card > svg, .stat-card .rangebar { margin-block: 0; }
   .stat-card h3 { flex: 1 1 12rem; }
   .stat-card > p:not(.stat-value) { flex: 1 1 14rem; margin-top: 0; }
+  .stat-card > .stat-points { flex: 1 1 14rem; margin-block: 0; }
   .stat-links { width: 100%; }
   .feature-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
   .feature-card--lead { grid-row: auto; }
@@ -640,3 +659,7 @@ h2 { font-size: var(--text-2xl); line-height: 1.25; font-weight: 650; letter-spa
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ↓ 以下两行由 content/data.mjs 生成，勿手改 */
+.rb-labels .rb-avg { left: 46.667%; }
+.rb-ends { margin-left: 35%; margin-right: 25%; }

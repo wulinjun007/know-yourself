@@ -68,7 +68,7 @@ export function homeBody(ctx, lang, ui, topics) {
   /* ---------- 数字 ---------- */
   const condom = failure.rows.find((r) => r.hl);
   const stats = [
-    { value: `${cycle.normal[0]}–${cycle.normal[1]}`, unit: ui.numbers.days, item: ui.numbers.items.cycle, chart: rangeBar(lang, `rb-${lang}`, ui.numbers.items.cycle.label), topic: 'periods', src: cycle.source },
+    { value: `${cycle.normal[0]}–${cycle.normal[1]}`, unit: ui.numbers.days, item: ui.numbers.items.cycle, chart: rangeBar(lang, `rb-${lang}`, ui.numbers.items.cycle.label, { large: true }), topic: 'periods', src: cycle.source },
     { value: `${hpv.clear}%`, unit: '', item: ui.numbers.items.hpv, chart: donutChart(hpv.clear, lang, `dn-${lang}`, ui.numbers.items.hpv.label), topic: 'hpv', src: hpv.source },
     { value: `${condom.value}%`, unit: '', item: ui.numbers.items.condom, chart: unitChart(condom.value, lang, `uc-${lang}`, ui.numbers.items.condom.label), topic: 'contraception', src: failure.source },
   ];
@@ -78,7 +78,7 @@ export function homeBody(ctx, lang, ui, topics) {
   <p class="stat-value"><span class="vh">${esc(s.item.label)}: </span>${s.value}<span class="stat-unit">${esc(s.unit)}</span></p>
   ${s.chart}
   <h3>${esc(s.item.label)}</h3>
-  <p>${esc(s.item.text)}</p>
+  ${s.item.points ? `<ul class="stat-points">${s.item.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : `<p>${esc(s.item.text)}</p>`}
   <div class="stat-links"><a class="text-link" href="${topicHref(s.topic)}">${esc(ui.numbers.read)}${esc(topics.find((t) => t.slug === s.topic)[lang].cardTitle)}</a>${sourceLink(s.src, lang)}</div>
 </article>`
     )

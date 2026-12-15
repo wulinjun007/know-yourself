@@ -52,7 +52,7 @@ const zh = {
     read: '读专题：',
     days: '天',
     items: {
-      cycle: { label: '正常月经周期的范围', text: '平均 28 天左右。21 到 45 天之间都算正常，尤其是头几年，不准很常见。' },
+      cycle: { label: '正常月经周期的范围', points: ['21 到 45 天之间都算正常', '平均 28 天左右', '头几年不准很常见'] },
       hpv: { label: 'HPV 感染在 1–2 年内被身体自己清掉', text: '感染很常见，绝大多数会自己好。疫苗治不了已经有的感染，所以该做的筛查还是要做。' },
       condom: { label: '第一年里，典型使用安全套仍怀孕的比例', text: '这个数字把“没有每次都用”和“用法不对”都算了进去。每次都用、全程用，效果会好很多。' },
     },
@@ -219,7 +219,7 @@ const en = {
     read: 'Read: ',
     days: 'days',
     items: {
-      cycle: { label: 'The normal range for a menstrual cycle', text: 'About 28 days on average. Anything from 21 to 45 days counts as normal, and irregularity is common in the first few years.' },
+      cycle: { label: 'The normal range for a menstrual cycle', points: ['Anything from 21 to 45 days counts as normal', 'About 28 days on average', 'Irregularity is common in the first few years'] },
       hpv: { label: 'of HPV infections are cleared by the body within 1–2 years', text: 'Infection is common and almost always goes away on its own. The vaccine cannot treat an infection you already have, so screening still matters.' },
       condom: { label: 'of women using condoms still become pregnant in the first year', text: 'The figure includes couples who did not use one every time, or who used one incorrectly. Using one every time, and correctly, makes a large difference.' },
     },

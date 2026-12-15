@@ -3,7 +3,7 @@
    - 中文：/            英文：/en/
    - 专题：/topics/<slug>/   英文：/en/topics/<slug>/
    - 所有链接与资源均为相对路径，可部署在任意域名或子路径下 */
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -12,6 +12,7 @@ import { BOOT, page, langPath } from './src/ui/layout.mjs';
 import { homeBody } from './src/ui/home.mjs';
 import { topicPage } from './src/ui/topic.mjs';
 import { staticPage, notFoundPage, scenariosPage, resourcesPage, changelogPage } from './src/ui/static.mjs';
+import { chartCss } from './src/ui/visuals.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 // 输出目录：默认 dist/（本地预览）；传 docs 则输出到 docs/，GitHub Pages 直接读取这个目录
@@ -124,6 +125,18 @@ if (defects.length) {
 console.log(`输出自检：${written.length} 个页面，未发现未定义的值、空链接或未展开的占位符`);
 
 cpSync(join(ROOT, 'src/assets'), join(DIST, 'assets'), { recursive: true });
+// 图表标签的位置由内容数据算出来，接在样式表末尾（页面不允许内联样式，所以走样式文件）
+appendFileSync(join(DIST, 'assets/css/site.css'), `\n/* ↓ 以下两行由 content/data.mjs 生成，勿手改 */\n${chartCss()}`);
+
+// 样式自检：用到的自定义属性必须已经定义。没定义的 var() 在浏览器里不报错，只会让那条声明悄悄失效
+const css = readFileSync(join(DIST, 'assets/css/site.css'), 'utf8');
+const defined = new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]));
+const undefinedVars = [...new Set([...css.matchAll(/var\(\s*(--[\w-]+)/g)].map((m) => m[1]))].filter((v) => !defined.has(v));
+if (undefinedVars.length) {
+  console.error(`样式自检：这些变量被引用却没有定义：${undefinedVars.join(', ')}`);
+  process.exit(1);
+}
+console.log(`样式自检：引用了 ${new Set([...css.matchAll(/var\(\s*(--[\w-]+)/g)].map((m) => m[1])).size} 个变量，全部已定义`);
 
 const origin = site.origin ? site.origin.replace(/\/$/, '') : '';
 urls.push('', 'en/', 'scenarios/', 'en/scenarios/', 'resources/', 'en/resources/', 'changelog/', 'en/changelog/', 'about/', 'en/about/', 'privacy/', 'en/privacy/');

@@ -36,6 +36,8 @@ const zh = {
         '「关于」页原来写专题“经三道流程后发布”，现在写明九篇都写完了，医学审核和合规审核两步还没有做。',
         '青春期专题新增一条出处（NICHD）。原来引用的 MedlinePlus 链接在这次更新时打不开，原因没有查明，资源页上写明了。',
         '全站 56 个外部链接重新打开了一遍：两个换成了跳转后的新地址，三个机构网站会拦住自动化工具，人工用浏览器可以打开。',
+        '样式表里漏定义了一档间距，22 处内边距和间距因此一直没生效：首页的专题卡和数字卡、专题页的要点框、求助卡片、情境页和资源页的卡片。已补上，构建时会检查样式变量是否都已定义。',
+        '首页“21–45 天”那张大卡片重画了：范围条加高，标出 21 天和 45 天两端，下面是三条要点。小专题卡的署名移到图片下方，作者和许可都完整显示。',
       ],
     },
     {
@@ -93,6 +95,8 @@ const en = {
         'The About page said topics were published “after three steps”. It now says all nine are written and that medical and editorial review have not been done.',
         'A source was added to the puberty topic (NICHD). The MedlinePlus link it already cited did not open during this update, for reasons not identified, and the Resources page says so.',
         'All 56 external links were reopened. Two now point to the address they redirect to; three organisation sites block automated tools but open in a normal browser.',
+        'One spacing step was missing from the stylesheet, so 22 padding and gap rules had never taken effect: the topic and number cards on the home page, key-point boxes on topics, help cards, and cards on the situation and resource pages. It is defined now, and the build checks that every stylesheet variable is defined.',
+        'The large “21–45 days” card on the home page was redrawn: a taller range bar with 21 and 45 days marked at the ends, and three bullet points below. Credits on the small topic cards now sit under the photo, with author and licence both shown.',
       ],
     },
     {

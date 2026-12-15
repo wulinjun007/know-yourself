@@ -77,17 +77,26 @@ export function donutChart(pct, lang, id, label) {
 </svg>`;
 }
 
-/** 区间条：月经周期 21–45 天，平均 28 天 */
-export function rangeBar(lang, id, label) {
+const AXIS_MAX = 60;   // 周期图的横轴到 60 天
+const at = (n) => +((n / AXIS_MAX) * 100).toFixed(3);   // 天数 → 横向百分比
+
+/** 图表标签的横坐标。数值在 content/data.mjs 里，这里在构建时算成样式，样式表里不手填数字。 */
+export const chartCss = () =>
+  `.rb-labels .rb-avg { left: ${at(cycle.average)}%; }\n.rb-ends { margin-left: ${at(cycle.normal[0])}%; margin-right: ${at(AXIS_MAX - cycle.normal[1])}%; }\n`;
+
+/** 区间条：月经周期 21–45 天，平均 28 天。large 用在占两行的大卡片里：条更高，并标出两端 */
+export function rangeBar(lang, id, label, { large = false } = {}) {
   const [lo, hi] = cycle.normal;
-  return `<div class="rangebar" role="img" aria-labelledby="${id}" lang="${lang === 'zh' ? 'zh-CN' : 'en'}">
+  const day = lang === 'zh' ? '天' : 'days';
+  return `<div class="rangebar${large ? ' rangebar--large' : ''}" role="img" aria-labelledby="${id}" lang="${lang === 'zh' ? 'zh-CN' : 'en'}">
   <span id="${id}" class="vh">${esc(label)}</span>
-  <svg viewBox="0 0 60 26" preserveAspectRatio="none" aria-hidden="true">
-    <line class="axis" x1="0" y1="22" x2="60" y2="22"/>
+  ${large ? `<span class="rb-ends" aria-hidden="true"><span>${lo} ${day}</span><span>${hi} ${day}</span></span>` : ''}
+  <svg viewBox="0 0 ${AXIS_MAX} 26" preserveAspectRatio="none" aria-hidden="true">
+    <line class="axis" x1="0" y1="22" x2="${AXIS_MAX}" y2="22"/>
     <rect class="band" x="${lo}" y="9" width="${hi - lo}" height="9" rx="1"/>
     <line class="avg" x1="${cycle.average}" y1="3" x2="${cycle.average}" y2="22"/>
   </svg>
-  <span class="rb-labels" aria-hidden="true"><span class="rb-0">0</span><span class="rb-avg">${lang === 'zh' ? '平均' : 'avg'} ${cycle.average}</span><span class="rb-60">60 ${esc(lang === 'zh' ? '天' : 'days')}</span></span>
+  <span class="rb-labels" aria-hidden="true"><span class="rb-0">0</span><span class="rb-avg">${lang === 'zh' ? '平均' : 'avg'} ${cycle.average}</span><span class="rb-60">${AXIS_MAX} ${day}</span></span>
 </div>`;
 }
 
